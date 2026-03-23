@@ -5040,6 +5040,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"fflate@npm:^0.8.2":
+  version: 0.8.2
+  resolution: "fflate@npm:0.8.2"
+  checksum: 29470337b85d3831826758e78f370e15cda3169c5cd4477c9b5eea2402261a74b2975bae816afabe1c15d21d98591e0d30a574f7103aa117bff60756fa3035d4
+  languageName: node
+  linkType: hard
+
 "figures@npm:^6.1.0":
   version: 6.1.0
   resolution: "figures@npm:6.1.0"
@@ -5209,6 +5216,15 @@ __metadata:
   version: 3.1.0
   resolution: "fuzzysort@npm:3.1.0"
   checksum: 5cca05625976bde961812b7f6c03beb48a69fc9db07edce5cf16686cd48252c4b7ea88d3aaa055c8c7ad17c19a6eea834c40a73bcfb9823a4c3eccc8193538e2
+  languageName: node
+  linkType: hard
+
+"geist@npm:^1.7.0":
+  version: 1.7.0
+  resolution: "geist@npm:1.7.0"
+  peerDependencies:
+    next: ">=13.2.0"
+  checksum: 0891451c11d1c06700ccd5764e883a66b8aa9936efe4ecde648779d29765b9fcc7262a46907712c112e37b7c8c0c4970b90888ca7e70b3ebdd24a9177a988060
   languageName: node
   linkType: hard
 
@@ -7965,7 +7981,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"shadcn@npm:latest":
+shadcn@latest:
   version: 4.1.0
   resolution: "shadcn@npm:4.1.0"
   dependencies:
@@ -9002,6 +9018,8 @@ __metadata:
     eslint-config-next: 16.2.1
     exceljs: ^4.4.0
     fast-xml-parser: ^5.5.9
+    fflate: ^0.8.2
+    geist: ^1.7.0
     jose: ^6.2.2
     lucide-react: ^1.0.1
     next: 16.2.1

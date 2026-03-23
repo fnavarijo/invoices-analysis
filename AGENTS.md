@@ -3,3 +3,12 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+## Package manager
+
+Always use **yarn** to install dependencies. Do not use `npm install` or `npx ... install`.
+
+```bash
+yarn add <package>
+yarn add -D <package>
+```

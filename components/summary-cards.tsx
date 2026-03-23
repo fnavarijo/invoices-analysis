@@ -1,6 +1,7 @@
 'use client'
 import { useMemo } from 'react'
 import type { FELLineItem } from '@/lib/types'
+import { Card, CardContent } from '@/components/ui/card'
 
 function fmt(n: number) {
   return new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' }).format(n)
@@ -29,10 +30,12 @@ export function SummaryCards({ items }: Props) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
       {cards.map(({ label, value }) => (
-        <div key={label} className="bg-white rounded-xl border border-gray-200 p-4">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">{label}</p>
-          <p className="mt-1 text-xl font-semibold text-gray-800">{value}</p>
-        </div>
+        <Card key={label}>
+          <CardContent className="pt-4">
+            <p className="text-xs text-muted-foreground uppercase tracking-wide">{label}</p>
+            <p className="mt-1 text-xl font-semibold">{value}</p>
+          </CardContent>
+        </Card>
       ))}
     </div>
   )

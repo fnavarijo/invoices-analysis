@@ -1,6 +1,17 @@
 'use client'
 import { useState, useMemo } from 'react'
 import type { FELLineItem } from '@/lib/types'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Badge } from '@/components/ui/badge'
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui/table'
 
 const PAGE_SIZE = 50
 
@@ -87,87 +98,89 @@ export function DataTable({ items }: Props) {
   return (
     <div>
       <div className="flex items-center gap-3 mb-4">
-        <input
-          type="text"
+        <Input
           placeholder="Filter by description, vendor, or filename…"
           value={filter}
           onChange={(e) => { setFilter(e.target.value); setPage(0) }}
-          className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1"
         />
-        <button
-          onClick={handleExport}
-          className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 transition-colors whitespace-nowrap"
-        >
+        <Button variant="outline" onClick={handleExport} className="whitespace-nowrap">
           Export Excel
-        </button>
+        </Button>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-        <table className="min-w-full text-sm">
-          <thead className="bg-gray-50 border-b border-gray-200">
-            <tr>
+      <div className="rounded-xl border bg-card overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow>
               {COLUMNS.map(({ key, label }) => (
-                <th
+                <TableHead
                   key={key}
                   onClick={() => toggleSort(key)}
-                  className="cursor-pointer px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 hover:text-gray-700 select-none whitespace-nowrap"
+                  className="cursor-pointer select-none text-xs uppercase tracking-wide hover:text-foreground"
                 >
                   {label}
                   {sortKey === key ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
-                </th>
+                </TableHead>
               ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {pageItems.length === 0 ? (
-              <tr>
-                <td colSpan={COLUMNS.length} className="px-3 py-8 text-center text-gray-400">
+              <TableRow>
+                <TableCell colSpan={COLUMNS.length} className="py-8 text-center text-muted-foreground">
                   No data. Upload XML files first.
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ) : (
               pageItems.map((row, i) => (
-                <tr key={i} className="hover:bg-gray-50">
+                <TableRow key={i}>
                   {COLUMNS.map(({ key, numeric }) => (
-                    <td
+                    <TableCell
                       key={key}
-                      className={`px-3 py-2 text-gray-700 whitespace-nowrap ${numeric ? 'text-right font-mono text-xs' : ''}`}
+                      className={numeric ? 'text-right font-mono text-xs' : ''}
                     >
-                      {typeof row[key] === 'number'
-                        ? (row[key] as number).toFixed(2)
-                        : String(row[key])}
-                    </td>
+                      {key === 'B/S' ? (
+                        <Badge variant="outline">{String(row[key])}</Badge>
+                      ) : typeof row[key] === 'number' ? (
+                        (row[key] as number).toFixed(2)
+                      ) : (
+                        String(row[key])
+                      )}
+                    </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               ))
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
-      <div className="flex items-center justify-between mt-3 text-sm text-gray-500">
+      <div className="flex items-center justify-between mt-3 text-sm text-muted-foreground">
         <span>
           {sorted.length} rows
           {filter ? ` (filtered from ${items.length})` : ''}
         </span>
         <div className="flex items-center gap-2">
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             disabled={currentPage === 0}
             onClick={() => setPage((p) => p - 1)}
-            className="px-3 py-1 rounded border border-gray-300 disabled:opacity-40 hover:bg-gray-100"
           >
             ← Prev
-          </button>
+          </Button>
           <span>
             Page {currentPage + 1} / {totalPages}
           </span>
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             disabled={currentPage >= totalPages - 1}
             onClick={() => setPage((p) => p + 1)}
-            className="px-3 py-1 rounded border border-gray-300 disabled:opacity-40 hover:bg-gray-100"
           >
             Next →
-          </button>
+          </Button>
         </div>
       </div>
     </div>

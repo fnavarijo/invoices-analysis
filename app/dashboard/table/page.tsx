@@ -1,28 +1,30 @@
-'use client'
-import { useDashboard } from '@/app/dashboard/context'
-import { SummaryCards } from '@/components/summary-cards'
-import { DataTable } from '@/components/data-table'
-import Link from 'next/link'
+'use client';
+import { useDashboard } from '@/app/dashboard/context';
+import { SummaryCards } from '@/components/summary-cards';
+import { DataTable } from '@/components/data-table';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import Link from 'next/link';
 
 export default function TablePage() {
-  const { items } = useDashboard()
+  const { items } = useDashboard();
 
   if (items.length === 0) {
     return (
-      <div className="text-center py-20 text-gray-400">
+      <Card className="text-center py-20 text-muted-foreground">
         <p className="text-lg">No data loaded.</p>
-        <Link href="/dashboard/upload" className="mt-2 inline-block text-blue-600 hover:underline text-sm">
-          Upload XML files
-        </Link>
-      </div>
-    )
+        <Button variant="link" asChild className="mt-2">
+          <Link href="/dashboard/upload">Upload XML files</Link>
+        </Button>
+      </Card>
+    );
   }
 
   return (
     <>
-      <h1 className="text-xl font-semibold text-gray-800 mb-4">Invoice Data</h1>
+      <h1 className="text-xl font-semibold mb-4">Invoice Data</h1>
       <SummaryCards items={items} />
       <DataTable items={items} />
     </>
-  )
+  );
 }

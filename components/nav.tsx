@@ -2,6 +2,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { logout } from '@/app/actions/auth'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 
 const links = [
   { href: '/dashboard/upload', label: 'Upload' },
@@ -13,33 +15,28 @@ export function Nav() {
   const pathname = usePathname()
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-        <div className="flex items-center gap-6">
-          <span className="font-semibold text-gray-800">Receipt Analysis</span>
+    <header className="border-b bg-card">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
+        <div className="flex items-center gap-3">
+          <span className="font-semibold text-sm">Receipt Analysis</span>
+          <Separator orientation="vertical" className="h-4" />
           <nav className="flex gap-1">
             {links.map(({ href, label }) => (
-              <Link
+              <Button
                 key={href}
-                href={href}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  pathname.startsWith(href)
-                    ? 'bg-blue-50 text-blue-700'
-                    : 'text-gray-600 hover:bg-gray-100'
-                }`}
+                variant={pathname.startsWith(href) ? 'secondary' : 'ghost'}
+                size="sm"
+                asChild
               >
-                {label}
-              </Link>
+                <Link href={href}>{label}</Link>
+              </Button>
             ))}
           </nav>
         </div>
         <form action={logout}>
-          <button
-            type="submit"
-            className="rounded-lg px-3 py-1.5 text-sm text-gray-500 hover:bg-gray-100 transition-colors"
-          >
+          <Button type="submit" variant="ghost" size="sm">
             Sign out
-          </button>
+          </Button>
         </form>
       </div>
     </header>
